@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🏠 House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏡 Predict House Price</h1>
+        <form method="POST">
+            <input type="number" step="any" name="Square_Footage" placeholder="Square Footage" required><br>
+            <input type="number" name="Num_Bedrooms" placeholder="Number of Bedrooms" required><br>
+            <input type="number" step="any" name="Num_Bathrooms" placeholder="Number of Bathrooms" required><br>
+            <input type="number" name="Year_Built" placeholder="Year Built" required><br>
+            <input type="number" step="any" name="Lot_Size" placeholder="Lot Size (acres)" required><br>
+            <input type="number" name="Garage_Size" placeholder="Garage Size" required><br>
+            <input type="number" name="Neighborhood_Quality" placeholder="Neighborhood Quality (1-10)" required><br>
+
+            <!-- 🔽 Dropdown -->
+            <label for="model">Choose Model:</label><br>
+            <select name="model" required>
+                <option value="Linear">Linear Regression</option>
+                <option value="RandomForest">Random Forest</option>
+            </select><br><br>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+        <h2>Predicted Price ({{ request.form.model }}): {{ prediction }}</h2>
+        {% endif %}
+
+        {% if comparison %}
+        <h3>📊 Model Comparison:</h3>
+        <ul>
+            {% for model, value in comparison.items() %}
+                <li><strong>{{ model }}</strong>: {{ value }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</body>
+</html>
